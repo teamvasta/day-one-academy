@@ -4,7 +4,8 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ========== Black Friday Announcement Bar (TEMPORARY) ==========
+  // ========== Cyber Monday Announcement Bar (TEMPORARY) ==========
+  // (Matches the Cyber Monday bar on the Bernardo Faria Academy site: black bar, purple tag.)
   // Shows at the top of every page (except the Black Friday page itself).
   // Auto-removes Tuesday, Dec 1, 2026 at 12:00 AM Eastern (right after Cyber Monday ends).
   // To remove early: delete this whole block.
@@ -22,14 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
     bar.className = 'promo-announce' + (LINK ? ' promo-announce--link' : '');
     bar.innerHTML =
       '<span class="promo-announce__row">' +
-        '<span class="promo-announce__tag">Black Friday</span>' +
+        '<span class="promo-announce__tag">Cyber Monday</span>' +
         '<span class="promo-announce__text"><span class="promo-announce__desk">Membership Special: </span>' +
         '<strong>$99 First Month</strong><span class="promo-announce__sep">&middot;</span>' +
         '<span class="promo-announce__desk">100% </span>Risk-Free</span>' +
       '</span>' +
       '<span class="promo-announce__row">' +
         '<span class="promo-announce__sep promo-announce__desk">&middot;</span>' +
-        '<span class="promo-announce__ends">Ends Cyber Monday</span>' +
+        '<span class="promo-announce__ends">Ends Tonight</span>' +
         (LINK ? '<span class="promo-announce__sep">&middot;</span><span class="promo-announce__cta">See details &rarr;</span>' : '') +
       '</span>';
 
@@ -44,9 +45,9 @@ document.addEventListener('DOMContentLoaded', () => {
       '.promo-announce__sep{opacity:.6;margin:0 8px}' +
       '.promo-announce__ends{font-weight:700}' +
       '.promo-announce__cta{font-weight:800;text-decoration:underline;text-underline-offset:3px}' +
-      '.promo-announce,.promo-announce:visited,.promo-announce:hover{background:var(--gold);color:var(--black)}' +
-      '.promo-announce--link:hover{background:var(--gold-light)}' +
-      '.promo-announce__tag{background:var(--black);color:var(--gold)}' +
+      '.promo-announce,.promo-announce:visited,.promo-announce:hover{background:#000;color:#fff}' +
+      '.promo-announce--link:hover{background:#111}' +
+      '.promo-announce__tag{background:#c81cf8;color:#fff}' +
       /* Phones: two tight rows, shorter wording */
       '@media (max-width:600px){.promo-announce{flex-direction:column;font-size:0.72rem;gap:5px;padding:8px 10px;letter-spacing:.5px}' +
       '.promo-announce__desk{display:none}.promo-announce__tag{padding:3px 7px;margin-right:8px;letter-spacing:1.5px}' +
@@ -55,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(style);
     document.body.insertBefore(bar, document.body.firstChild);
   })(); } catch (e) { /* never let the banner break the page */ }
-  // ========== End Black Friday Announcement Bar ==========
+  // ========== End Cyber Monday Announcement Bar ==========
 
   // ========== Mobile Navigation Toggle ==========
   const navToggle = document.getElementById('nav-toggle');
