@@ -1454,8 +1454,95 @@ img.review-card-page__avatar {
   line-height: 1.7;
 }
 .faq-item.open .faq-item__answer {
-  max-height: 200px;
+  max-height: 600px;
   padding-top: 10px;
+}
+.faq-item { scroll-margin-top: 120px; }
+
+/* ========================================
+   PARENT TILES (HOME)
+   ======================================== */
+.parent-tiles {
+  padding: 60px var(--side-padding);
+  background: var(--white);
+}
+.parent-tiles__intro {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--medium-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.parent-tiles__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+.parent-tile {
+  background: var(--off-white);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+.parent-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+.parent-tile__image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.parent-tile__content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.parent-tile__content h3 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+.parent-tile__content p {
+  font-size: 0.88rem;
+  color: var(--medium-gray);
+  line-height: 1.6;
+  margin-bottom: 14px;
+  flex: 1;
+}
+.parent-tile__link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+}
+.parent-tile__link:hover { color: var(--black); }
+/* Text-only variant (Kids page, where class photos already appear above) */
+.parent-tiles--text .parent-tile {
+  border-top: 3px solid var(--gold);
+  background: var(--off-white);
+}
+.parent-tiles--text .parent-tile__content { padding: 26px 22px; }
+@media (max-width: 992px) {
+  .parent-tiles__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .parent-tiles { padding: 50px 0; }
+  .parent-tiles .container { padding: 0 20px; }
+  .parent-tiles__grid { grid-template-columns: 1fr; gap: 14px; margin-top: 25px; }
+  .parent-tile { flex-direction: row; }
+  .parent-tile__image { width: 38%; height: auto; min-height: 150px; flex-shrink: 0; }
+  .parent-tile__content { padding: 14px 16px; }
+  .parent-tile__content h3 { font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 6px; }
+  .parent-tile__content p { font-size: 0.82rem; margin-bottom: 10px; }
+  .parent-tile__link { font-size: 0.78rem; }
 }
 .faq-item.open .faq-item__question span {
   transform: rotate(45deg);

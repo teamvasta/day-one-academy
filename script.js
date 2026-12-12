@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (el) {
         e.preventDefault();
         const navH = document.querySelector('.navbar').offsetHeight;
-        window.scrollTo({ top: el.offsetTop - navH, behavior: 'smooth' });
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - navH, behavior: 'smooth' });
       }
     });
   });
