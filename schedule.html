@@ -46,6 +46,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background-color: rgba(200, 160, 74, 0.15);
       border-left: 3px solid var(--gold);
     }
+
+    /* Holiday hours bar (TEMPORARY - remove after Jan 1, 2027) */
+    .holiday-hours {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      background: var(--black);
+      color: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 14px 18px;
+      margin-bottom: 25px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .holiday-hours__tag {
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+    .holiday-hours__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 0;
+    }
+    .holiday-hours__list li { padding: 0 18px; }
+    .holiday-hours__list li:first-child { padding-left: 0; }
+    .holiday-hours__list li + li { border-left: 2px solid rgba(255, 255, 255, 0.45); }
+    .holiday-hours__list strong { color: var(--white); font-weight: 800; }
+    .holiday-hours__status { color: var(--gold-light); font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .holiday-hours { flex-direction: column; align-items: flex-start; font-size: 0.88rem; }
+      .holiday-hours__list { flex-direction: column; gap: 0; width: 100%; }
+      .holiday-hours__list li { padding: 6px 0; }
+      .holiday-hours__list li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+    }
   </style>
 </head>
 <body>
@@ -105,6 +151,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="schedule-header">
         <h2>Class Schedule</h2>
       </div>
+
+      <!-- HOLIDAY HOURS BAR (TEMPORARY) - auto-hides Sat, Jan 2, 2027 at 12:00 AM Eastern. To remove early: delete this block + its script below. -->
+      <div class="holiday-hours" role="note" aria-label="Holiday hours">
+        <span class="holiday-hours__tag">Holiday Hours</span>
+        <ul class="holiday-hours__list">
+          <li><strong>Thu, Dec 24 &amp; Fri, Dec 25:</strong> <span class="holiday-hours__status">Closed</span></li>
+          <li><strong>Thu, Dec 31:</strong> <span class="holiday-hours__status">12PM Open Mat</span></li>
+          <li><strong>Fri, Jan 1:</strong> <span class="holiday-hours__status">Closed</span></li>
+        </ul>
+      </div>
+      <script>
+        (function () {
+          var HIDE_AT = new Date('2027-01-02T00:00:00-05:00'); // Jan 2, 2027, 12:00 AM ET
+          if (new Date() >= HIDE_AT) {
+            document.querySelectorAll('.holiday-hours').forEach(function (el) {
+              el.parentNode.removeChild(el);
+            });
+          }
+        })();
+      </script>
+      <!-- END HOLIDAY HOURS BAR -->
 
       <div class="schedule-table-wrapper">
       <table class="schedule-table">
